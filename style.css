@@ -1,41 +1,44 @@
 @import url('https://fonts.googleapis.com/css2?family=Rock+Salt&family=RocknRoll+One&family=Rokkitt:ital,wght@0,100..900;1,100..900&display=swap');
 
-/*Resetando o CSS padrão do Navegador*/
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     text-decoration: none;
 }
 
-/* Criando variaveis para o ligth mode e o dark mode*/
-
 :root {
     --text-color: #fff;
     --background-color: #0D2027;
-    --border-color: #fff;
-    --shadow-color: #000;
+    --border-color: rgba(255, 255, 255, 0.2);
+    --shadow-color: rgba(0, 0, 0, 0.5);
     --background-image: url(assets/imgs/kiki-dark-mode.png);
     --buton-switch-color: rgb(233, 233, 233);
-    --buton-switch-image:  url(assets/moon.svg);
+    --buton-switch-image: url(assets/moon.svg);
     --card-color: #3F2435;
     --card-buton-color: #653D46;
-
+    --transition: all 0.3s ease;
 }
 
 .ligth {
     --text-color: #fff;
     --background-color: #557D63;
     --background-image: url(assets/imgs/kiki-ligth-mode.png);
-    --buton-switch-image:  url(assets/sun.svg);
+    --buton-switch-image: url(assets/sun.svg);
     --card-color: #6AA7A8;
     --card-buton-color: #5B9798;
 }
 
-/**/
-
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: "Rokkitt", serif;
+    overflow-x: hidden;
 }
 
 #preloader {
@@ -49,314 +52,289 @@ html {
 }
 
 .loader {
-    border: 8px solid #fff;
-    border-top: 8px solid #557D63;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top: 4px solid #fff;
     border-radius: 50%;
-    width: 60px;
-    height: 60px;
-    animation: spin 1s linear infinite;
+    width: 40px;
+    height: 40px;
+    animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg);}
-    100% { transform: rotate(360deg);}
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
-
-/* Padronização do body */
-
-body {
-    background-color: var(--background-color);
-    color: var(--text-color);
-}
-
-/* header */
 
 header {
     position: fixed;
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 20px;
-    text-shadow: 5px 2px 10px var(--shadow-color);
-
+    padding: 0 5%;
+    height: 80px;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
-
     border-bottom: 1px solid var(--border-color);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
-h1, h2 {
+h1 {
     font-family: "Rock Salt", cursive;
-    font-size: 24px;
-    font-weight: 400;
-    font-style: normal;
-}
-
-p {
-    font-family: "Rokkitt", serif;
-    font-size: 18pt;
+    font-size: 1.2rem;
 }
 
 .navegacao {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
+}
+
+.menu {
+    display: flex;
+    gap: 15px;
 }
 
 .menu a {
-    padding: 10px;
-    margin: 10px;
-    font-size: 13pt;
+    font-size: 0.9rem;
     color: var(--text-color);
     font-family: "RocknRoll One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
+    opacity: 0.8;
+    transition: var(--transition);
 }
 
-.menu a:hover{
-    border-bottom: 1px solid #fff;
-    transition: .2s;
+.menu a:hover {
+    opacity: 1;
 }
 
 #swich {
     position: relative;
-    width: 64px;
-    margin: 4px auto;
+    width: 50px;
+    height: 26px;
+    cursor: pointer;
 }
 
 #swich button {
-    height: 32px;
-    width: 32px;
+    height: 20px;
+    width: 20px;
     border: 0;
     border-radius: 50%;
     background: var(--buton-switch-color) var(--buton-switch-image) no-repeat center;
-    background-size: 70%;
+    background-size: 60%;
     position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 1;
-    transform: translateY(-50%);
+    top: 3px;
+    left: 3px;
+    z-index: 2;
+    transition: var(--transition);
 }
 
 .ligth #swich button {
-  left: initial;
-  right: 0;
+    left: 27px;
 }
 
 #swich span {
     display: block;
-    height: 24px;
-    width: 64px;
-    background-color: #fff;
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    border-radius: 9999px;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 20px;
 }
 
 .conteudo-principal {
-    background: var(--background-image) no-repeat center;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), var(--background-image) no-repeat center;
     background-size: cover;
     height: 100vh;
     display: flex;
-
+    align-items: center;
+    padding: 0 10%;
 }
 
-.carreira {
-    padding: 300px 100px;
+.carreira p {
+    font-size: clamp(2rem, 8vw, 4rem);
+    line-height: 1.1;
+    font-weight: 800;
+    text-shadow: 0 10px 30px var(--shadow-color);
 }
 
-.carreira p  {
-    font-size: 40px;
-    text-shadow: 10px 10px 10px var(--shadow-color);
+section {
+    padding: 100px 10%;
 }
-
-/* Sessão sobre mim */
 
 .sobre-mim {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
     align-items: center;
-    margin: 90px;
-    border-bottom: solid 1px whitesmoke;
 }
 
 .sobre-mim img {
-    width: 500px;
-    margin: 50px 20px;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px var(--shadow-color);
 }
-
-.conteudo-sobre-mim {
-    margin-left: 30px;
-}
-
 
 .sobre-mim h2 {
-    font-size: 40pt;
+    font-size: 3rem;
+    margin-bottom: 20px;
 }
 
 .sobre-mim p {
-    width: 80%;
-    text-align: justify;
-    margin-left: 50px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    opacity: 0.9;
 }
 
-/*Meus projetos*/
-
 .projetos-destaque {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;   
+    text-align: center;
 }
 
 .projetos-destaque h2 {
-    font-family: "Rock Salt", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 30pt;
+    font-size: 3rem;
     margin-bottom: 10px;
 }
 
 .cards {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    margin: 20px;
-    gap: 50px;
-    border-bottom: 1px solid #fff ;
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
 }
 
 .cards div {
-    display: flex;
-    gap: 90px;
+    display: contents;
 }
 
 article {
     background-color: var(--card-color);
-    height: 444px;
-    width: 338px;
-    border-radius: 20px;
+    padding: 30px;
+    border-radius: 24px;
+    transition: var(--transition);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    text-align: center;
+}
+
+article:hover {
+    transform: translateY(-10px);
 }
 
 article img {
-    margin-top: 40px;
-    width: 300px;
-    border-radius: 20px;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
 }
 
 article p {
     font-family: "RocknRoll One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 15pt;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
 }
 
 article button {
     background-color: var(--card-buton-color);
     border: none;
-    height: 60px;
-    width: 200px;
-    border-radius: 50px;
+    padding: 12px 30px;
+    border-radius: 100px;
     color: #fff;
-    font-family: "Rokkitt", serif;
-    font-size: 13pt;
-    transition: .2s;
-}
-
-article button:hover {
+    font-size: 1rem;
     cursor: pointer;
-    transform: scale(1.1);
-    box-shadow: 1px 1px 15px #0D2027;
+    transition: var(--transition);
 }
 
 .contato {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
     align-items: center;
-    justify-content: center;
-    margin: 70px;
-    border-bottom: 1px solid #fff;
 }
 
 .contato img {
-    width: 500px;
-    margin: 30px;
+    width: 100%;
 }
 
 .contato h2 {
-    font-size: 30pt;
-}
-
-.contato p {
-    margin-left: 30px;
-    text-align: justify;
+    font-size: 3rem;
 }
 
 .contato button {
-    background-color: #272648;
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: #272648;
+    color: #fff;
     border: none;
-    margin: 50px auto 0 250px;
-    height: 50px;
-    width: 150px;
-    border-radius: 50px;
-    color: var(--text-color);
-    font-family: "Rokkitt", serif;
-    font-size: 13pt;
-    transition: .2s;
-}
-
-.contato button:hover {
+    border-radius: 100px;
+    font-size: 1.1rem;
     cursor: pointer;
-    transform: scale(1.1);
-    box-shadow: 1px 1px 15px #151827;
+    transition: var(--transition);
 }
 
 .rodape {
-    text-align: center;
-    margin-top: -20px;
+    padding: 60px 0;
+    border-top: 1px solid var(--border-color);
 }
 
 .logos {
     display: flex;
-    gap: 30px;
     justify-content: center;
-    padding: 18px 0;
-    font-size: 24px;
+    gap: 20px;
+    margin-top: 20px;
 }
 
 .logos a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    padding: 16px;
-    transition: background .2s;
     color: #fff;
+    font-size: 1.5rem;
+    transition: var(--transition);
 }
-  
+
 .logos a:hover {
-    background-color: #910000;
+    color: #910000;
 }
-  /*
 
-  .ligth #swich button {
-    left: initial;
-    right: 0;
-  }
-  
-  
-/*
+@media (max-width: 968px) {
+    .sobre-mim, .contato {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .sobre-mim {
+        display: flex;
+        flex-direction: column-reverse;
+    }
 
+    header {
+        height: 70px;
+    }
 
+    .menu {
+        display: none;
+    }
 
+    .carreira {
+        padding: 0;
+        text-align: center;
+        width: 100%;
+    }
 
+    .rodape{
+        text-align: center;
+    }
+}
 
+@media (max-width: 480px) {
+    section {
+        padding: 60px 5%;
+    }
 
+    .carreira p {
+        font-size: 2.5rem;
+    }
+
+    article {
+        padding: 20px;
+    }
+}

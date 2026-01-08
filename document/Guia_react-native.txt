@@ -1,0 +1,77 @@
+Ideia do que é react-native e das minhas aprendizagens nessa desenvolvimento:
+
+O React-Native é um framework, diferente de uma biblioteca
+
+framework -> Versão de uma liguagem construída com métodos e funções específicas para resolver um problema específico de desenvolvimento, no caso do React-Native: construir aplicativos mobile e versão mobile de sites através da sintaxe do JavaScript: Ou seja, o framework é direcionado ao frontend
+
+biblioteca -> Simplesmente uma penha de funções que você importa no arquivo que você está trabalhando para te ajudar a resolver problemas de código específicos no programa
+
+Diferença do jeito de programar do React Native para o jeito que conhecemos (JS, HTML e CSS)
+
+Com o sistema android e dos celulares no geral, não se dão muito bem com o HTML, CSS e JavaScript nativamente, por isso, o react-native utiliza componentes nativos da sua lignuagem, que basicamente são tags que substituem muitas tags semânticas para ficilitar o desenvolvimento.
+
+<div>, <header>, <main> = <View>	O container básico (como uma caixa).
+
+<p>, <h1>, <span> =	<Text>	Único lugar onde você pode colocar texto.
+
+<img> = <Image>	Para exibir fotos e ícones.
+
+<a>, <button> = TouchableOpacity>	Áreas clicáveis que dão feedback visual.
+
+<section> (scroll) = <ScrollView>	Permite que a tela role se o conteúdo for grande.
+
+#Conceito inicial -> Componentização
+
+Em vez de num projeto normal, você criar um arquivo Js gigante com um monte de função, no react-native você separa cada parte do site em componentes
+
+Exemplo de uma página em React-Native:
+
+1° Importações do react e dos componentes naticos da página
+
+import React from 'react';
+import { View, Text, Image, StyleSheet } from 'react-native';
+
+2° Constante que guarda a função que retorna a estrutura da página
+
+// Isso é um Componente Funcional
+const AboutMe = () => {
+  return (
+    <View style={styles.container}>
+      <Image 
+        source={require('./assets/imgs/black-cat.jpg')} 
+        style={styles.image} 
+      />
+      <View style={styles.content}>
+        <Text style={styles.title}>Sobre mim</Text>
+        <Text style={styles.description}>
+          Olá, meu nome é Mirela Santos...
+        </Text>
+      </View>
+    </View>
+  );
+};
+
+#Conceito de estilização própria
+
+3° Constante que guarda os estilos da página (Funciona por um objeto de estilos criado e aplicado em cada um dos componentes)
+
+const styles = StyleSheet.create({
+  container: { padding: 20, alignItems: 'center' },
+  title: { fontSize: 32, fontFamily: 'Rock Salt' }, // Fontes precisam ser instaladas
+  description: { textAlign: 'justify', fontSize: 18 }
+});
+
+export default AboutMe;
+
+Detalhe: Nos estilos do react-native não se usa pixels como unidade de medida, nem em ou algo assim, mas números puros que representam pontos de o quaõ grande é algo na tela
+
+# Conceito de estado com (useState)
+
+Nas aplicações feitas com React-Native, não é selecionado ou manipulado componentes DOM, mas sim usado o método usestate que detecta mudanças de estado do componente (criando assim, uma DOm virtual e manipulando ela)
+
+
+
+
+
+
+
